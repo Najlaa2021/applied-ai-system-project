@@ -1,6 +1,14 @@
-%% Mermaid architecture source for applied-ai-system-project
+%%% Mermaid architecture source for applied-ai-system-project
 graph TD
-    User -->|requests| WebApp
-    WebApp -->|calls| API
-    API -->|queries| Database
-    API -->|logs| Logging
+    User[User] -->|interacts with| StreamlitUI[Streamlit UI]
+    StreamlitUI -->|reads/writes| DataStore[data.json]
+    StreamlitUI -->|asks questions| Retriever[PawPal Retriever]
+    Retriever -->|builds context from| Owner[Owner + Pets + Tasks]
+    StreamlitUI -->|generates schedule with| Scheduler[Scheduler]
+    StreamlitUI -->|sends prompt to| AI[OpenAI Chat Model]
+    AI -->|returns answers| StreamlitUI
+    StreamlitUI -->|saves state| DataStore
+    AI -->|logged responses| Logger[AI logging]
+
+    classDef app fill:#e8f4ff,stroke:#1f77b4;
+    class StreamlitUI,Scheduler,Retriever,AI,Logger,DataStore,Owner app;
