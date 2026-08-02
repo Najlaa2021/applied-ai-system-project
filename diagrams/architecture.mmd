@@ -1,0 +1,6 @@
+%% Mermaid architecture source for applied-ai-system-project
+graph TD
+    User -->|requests| WebApp
+    WebApp -->|calls| API
+    API -->|queries| Database
+    API -->|logs| Logging
