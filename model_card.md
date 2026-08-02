@@ -16,6 +16,7 @@ PawPal AI Planner is an extension of the Module 2 pet-care scheduling app. The s
 - Core scheduling logic is covered by unit tests in `tests/test_pawpal.py`.
 - AI retrieval and prompt behavior are covered in `tests/test_pawpal_ai.py`.
 - The system logs AI requests and responses to `pawpal_ai.log` for later review.
+- A reliability harness is available at `scripts/evaluate_pawpal.py` for predefined system checks.
 
 ## Human evaluation notes
 | Input | Evaluation criteria | Result |

@@ -71,13 +71,19 @@ PawPal says: Based on the current schedule, "Feeding" is the first task because 
 - The AI assistant does not change the schedule automatically; it provides support and explanation.
 - Logging and guardrails were added so AI requests fail safely and can be audited in `pawpal_ai.log`.
 
-## Testing Summary
-- Run tests with:
+## Reliability and Evaluation
+- Run the automated test suite with:
   ```bash
   pytest
   ```
-- The system includes tests for core scheduler behavior and AI context retrieval.
-- The app handles missing OpenAI keys gracefully by disabling the AI helper and keeping scheduling functionality.
+- Run the evaluation harness with:
+  ```bash
+  python scripts/evaluate_pawpal.py
+  ```
+- The system includes checks for schedule ordering, conflict detection, RAG context retrieval, and AI guardrails.
+- Guardrail behavior:
+  - If `OPENAI_API_KEY` is not set, the AI helper shows a warning and does not attempt a request.
+  - If the user submits an empty question, the AI helper returns a safe validation error.
 
 ## Reflection
 This project taught me how to integrate a simple AI workflow into an existing Python system without letting the model dominate the logic. It also reinforced the importance of using current application data as retrieval context and adding guardrails so AI answers stay relevant.
